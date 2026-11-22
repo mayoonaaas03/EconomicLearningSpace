@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Masuk - ELS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="shared/global.css" />
+    <link rel="stylesheet" href="login/login.css" />
+  </head>
+  <body class="checking">
+    <div class="login" id="login">
+
+      <!-- Sisi kiri: identitas + grafik keseimbangan pasar -->
+      <aside class="login-aside">
+        <div class="login-brand">
+          <span class="logo school-mark"><img src="assets/logo-sekolah.jpg" alt="Logo SMA Negeri 1 Purbalingga" /></span>
+          <div>
+            <b>ELS (Economic Learning Space)</b>
+            <small>SMA NEGERI 1 PURBALINGGA</small>
+          </div>
+        </div>
+
+        <p class="login-tagline">Konsep ekonomi, terlihat jelas di kelas.</p>
+
+        <div class="login-stage" data-tilt="5"><div class="plane">
+        <svg class="login-chart" viewBox="0 0 560 340" role="img"
+             aria-label="Grafik permintaan dan penawaran bertemu di titik keseimbangan">
+          <path class="c-axis" d="M40 24V300H540" pathLength="1" />
+          <text class="c-label" x="50" y="22">Harga</text>
+          <text class="c-label" x="540" y="324" text-anchor="end">Jumlah</text>
+
+          <path class="c-guide" d="M40 160H265V300" />
+          <text class="c-label" x="30" y="165" text-anchor="end">P*</text>
+          <text class="c-label" x="265" y="322" text-anchor="middle">Q*</text>
+
+          <path class="c-line c-demand" d="M70 50L460 270" pathLength="1" />
+          <path class="c-line c-supply" d="M70 270L460 50" pathLength="1" />
+          <text class="c-label c-name" x="468" y="274">Permintaan</text>
+          <text class="c-label c-name" x="468" y="54">Penawaran</text>
+
+          <circle class="c-ring" cx="265" cy="160" r="14" />
+          <circle class="c-dot" cx="265" cy="160" r="6" />
+        </svg>
+        </div></div>
+      </aside>
+
+      <!-- Sisi kanan: formulir -->
+      <main class="login-main">
+        <div class="login-panel">
+          <h1 id="loginTitle">Selamat Datang</h1>
+          <p class="login-lead">Masuk dengan akun bersama.</p>
+
+          <form id="loginForm" novalidate>
+            <div class="field">
+              <label class="field-label" for="lgEmail">Email</label>
+              <input class="field-input" type="email" id="lgEmail" autocomplete="username" required />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="lgPass">Password</label>
+              <div class="field-pw">
+                <input class="field-input" type="password" id="lgPass" autocomplete="current-password" required />
+                <button type="button" class="pw-toggle" id="lgToggle" aria-label="Tampilkan password" aria-controls="lgPass">Tampilkan</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="lgCode">Kode akses</label>
+              <input class="field-input field-code" id="lgCode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off" aria-describedby="lgCodeHint" required />
+              <span class="field-hint" id="lgCodeHint">Terdiri dari 6 angka.</span>
+            </div>
+
+            <p class="login-err" id="lgErr" role="alert" hidden></p>
+
+            <button class="login-btn" id="lgBtn">
+              <span class="spin" id="lgSpin" hidden></span>
+              <span id="lgTxt">Masuk</span>
+            </button>
+          </form>
+        </div>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script src="shared/supabase.js"></script>
+    <script src="login/login.js"></script>
+    <script src="shared/motion.js"></script>
+  </body>
+</html>

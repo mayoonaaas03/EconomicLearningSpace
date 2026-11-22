@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Materi Konsep Ekonomi - EconView</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../shared/global.css" />
+    <link rel="stylesheet" href="../navbar/navbar.css" />
+    <link rel="stylesheet" href="../shared/learn.css" />
+    <link rel="stylesheet" href="mke.css" />
+  </head>
+  <body>
+    <div class="app">
+      <div id="sidebar-container"></div>
+
+      <div class="main">
+        <div id="topbar-container"></div>
+
+        <main>
+          <!-- MENU UTAMA MATERI -->
+          <section class="page active" id="p-materi">
+            <span class="eyebrow">Pilih bagian</span>
+            <h2 class="sec-title">Materi Konsep Ekonomi</h2>
+            <div class="grid three">
+              <button class="card opt" data-go="modul">
+                <h3>Modul / RPP</h3>
+                <p class="muted">
+                  Modul ajar, RPP, tujuan dan alur pembelajaran. Unggah dokumen
+                  sendiri.
+                </p>
+              </button>
+              <button class="card opt" data-go="isi">
+                <h3>Isi Materi</h3>
+                <p class="muted">
+                  Materi per bab dengan poin penting, rumus, dan contoh.
+                </p>
+              </button>
+              <button class="card opt" data-go="sim">
+                <h3>Simulasi Kurva &amp; Perhitungan</h3>
+                <p class="muted">
+                  Kurva manual atau berbasis persamaan, lengkap dengan langkah
+                  hitung.
+                </p>
+              </button>
+            </div>
+          </section>
+
+          <!-- MODUL / RPP -->
+          <section class="page" id="p-modul">
+            <div class="bar">
+              <h2 class="sec-title">Modul / RPP</h2>
+              <button class="btn primary" data-act="add-modul">Upload Dokumen</button>
+            </div>
+            <p class="lead">
+              Format PDF dan DOCX, maksimal 100 MB per berkas. PDF dapat dibuka
+              langsung di halaman ini.
+            </p>
+            <div class="stack" id="modulList"></div>
+          </section>
+
+          <!-- ISI MATERI -->
+          <section class="page" id="p-isi">
+            <div class="bar">
+              <h2 class="sec-title">Isi Materi</h2>
+              <div class="row">
+                <button class="btn" data-act="reset-m">Pulihkan materi bawaan</button>
+                <button class="btn primary" data-act="add-m">Tambah Materi</button>
+              </div>
+            </div>
+            <div id="isiList"></div>
+          </section>
+
+          <!-- DETAIL MATERI -->
+          <section class="page" id="p-detail">
+            <div id="detail"></div>
+          </section>
+
+          <!-- SIMULASI KURVA & PERHITUNGAN -->
+          <section class="page" id="p-sim">
+            <div class="bar">
+              <h2 class="sec-title">Simulasi Kurva dan Perhitungan</h2>
+              <button class="btn" data-act="help">Panduan singkat</button>
+            </div>
+            <div class="tabs" role="tablist" aria-label="Mode simulasi">
+              <button class="tab on" role="tab" aria-selected="true" data-mode="manual">Mode 1: Kurva Manual</button>
+              <button class="tab" role="tab" aria-selected="false" data-mode="eq">Mode 2: Persamaan dan Perhitungan</button>
+            </div>
+
+            <div class="sim-layout">
+              <!-- Kiri: pengaturan -->
+              <div class="sim-controls">
+                <div class="card" id="mManual">
+                  <h3>Atur kurva langsung</h3>
+                  <p class="muted">Atau tarik titik keseimbangan (titik gelap) langsung pada grafik untuk menggeser kedua kurva.</p>
+                  <label>Geser kurva permintaan <output id="oA">120</output><input type="range" id="rA" min="60" max="180" step="1" value="120" /></label>
+                  <label>Kemiringan permintaan <output id="oB">2</output><input type="range" id="rB" min="0.5" max="5" step="0.1" value="2" /></label>
+                  <label>Geser kurva penawaran <output id="oC">20</output><input type="range" id="rC" min="-40" max="80" step="1" value="20" /></label>
+                  <label>Kemiringan penawaran <output id="oD">2</output><input type="range" id="rD" min="0.5" max="5" step="0.1" value="2" /></label>
+                </div>
+
+                <div class="card" id="mEq" hidden>
+                  <h3>Parameter soal</h3>
+                  <label>Fungsi permintaan (Qd)<input id="inQd" value="120 - 2P" autocomplete="off" /></label>
+                  <label>Fungsi penawaran (Qs)<input id="inQs" value="20 + 2P" autocomplete="off" /></label>
+                  <label>Harga uji (P)<input id="inP" type="number" min="0" step="any" value="30" /></label>
+                  <p class="err" id="err" role="alert" hidden></p>
+                  <button class="btn primary" id="btnShow">Tampilkan grafik</button>
+                </div>
+
+                <div class="card" id="mView">
+                  <h3>Tampilan grafik</h3>
+                  <div class="checks">
+                    <label><input type="checkbox" id="cD" checked /> Kurva permintaan</label>
+                    <label><input type="checkbox" id="cS" checked /> Kurva penawaran</label>
+                    <label><input type="checkbox" id="cH" checked /> Garis bantu</label>
+                    <label><input type="checkbox" id="cE" checked /> Titik keseimbangan</label>
+                  </div>
+                  <label>Label sumbu horizontal<input id="lbX" value="Jumlah barang (Q)" /></label>
+                  <label>Label sumbu vertikal<input id="lbY" value="Harga (P)" /></label>
+                  <label>Keterangan pada grafik<input id="note" placeholder="Contoh: Pasar beras" /></label>
+                  <label>Skenario What If
+                    <select id="inSc">
+                      <option value="none">Tanpa skenario</option>
+                      <option value="price">Perubahan harga barang</option>
+                      <option value="income">Pendapatan konsumen meningkat</option>
+                      <option value="cost">Biaya produksi meningkat</option>
+                      <option value="consumers">Jumlah konsumen bertambah</option>
+                      <option value="taste">Selera konsumen berubah</option>
+                    </select>
+                  </label>
+                  <button class="btn" id="btnReset">Reset simulasi</button>
+                </div>
+              </div>
+
+              <!-- Kanan: hasil -->
+              <div class="sim-output">
+                <div class="card chart-card">
+                  <div class="chart-box"><canvas id="chart"></canvas></div>
+                </div>
+
+                <div class="chips" id="chips"></div>
+
+                <div class="card" id="stepsCard" hidden>
+                  <h3>Perhitungan bertahap</h3>
+                  <ol class="steps" id="steps"></ol>
+                </div>
+
+                <div class="card" id="explain"></div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- PRESENTASI MATERI LAYAR PENUH -->
+    <div class="teach" id="slides" hidden>
+      <div class="teach-progress" aria-hidden="true"><i id="sProg"></i></div>
+      <div class="teach-top">
+        <div>
+          <span class="pill" id="sNo"></span>
+          <h2 id="sTitle"></h2>
+        </div>
+        <button class="btn light" id="sExit">Keluar (Esc)</button>
+      </div>
+      <div class="teach-text" id="sText"></div>
+      <div class="teach-stage" id="sStage">
+        <div class="chart-box big"><canvas id="sChart"></canvas></div>
+      </div>
+      <div class="teach-bar">
+        <button class="btn light" id="sPrev">Sebelumnya</button>
+        <button class="btn light" id="sFull">Layar penuh</button>
+        <button class="btn light" id="sDl">Unduh .pptx</button>
+        <button class="btn primary" id="sNext">Berikutnya</button>
+      </div>
+    </div>
+
+    <!-- VIEWER PDF -->
+    <div class="viewer" id="viewer" hidden>
+      <div class="bar">
+        <b id="vTitle"></b><button class="btn light" id="vClose">Tutup</button>
+      </div>
+      <iframe id="vFrame" title="Dokumen"></iframe>
+    </div>
+
+    <dialog id="dlg"><div id="dlgBody"></div></dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script src="../shared/supabase.js"></script>
+    <script src="../shared/core.js"></script>
+    <script src="../navbar/navbar.js"></script>
+    <script src="mke.js"></script>
+    <script src="../shared/motion.js"></script>
+  </body>
+</html>

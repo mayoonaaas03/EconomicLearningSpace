@@ -1,0 +1,111 @@
+/* ================================================
+   HALAMAN BERANDA (beranda.css)
+   Bergantung pada shared/global.css
+   ================================================ */
+
+/* ---------- 1. Hero ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(28px, 5vw, 72px); align-items: center; margin: 8px 0 clamp(56px, 8vw, 96px); }
+.hero h1 { max-width: 11em; margin: 0 0 20px; font-size: clamp(2.5rem, 5.4vw, 4.4rem); line-height: 1; letter-spacing: -.04em; text-wrap: balance; }
+.hero h1 em { position: relative; isolation: isolate; display: inline-block; font-style: normal; color: var(--blue); }
+.hero h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: .02em; height: .13em; background: var(--orange); transform-origin: left; transform: scaleX(1); z-index: -1; }
+.hero p { max-width: 50ch; margin: 0 0 28px; color: var(--muted); font-size: 1.08rem; line-height: 1.65; text-wrap: pretty; }
+
+/* Panggung 3D grafik: papan berpetak melayang miring dengan lembar bayangan di belakang */
+.hero-stage { --rx: 0deg; --ry: 0deg; position: relative; margin: 0; perspective: 1200px; }
+.hero-board {
+  position: relative; padding: 22px; background-color: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-md);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px; transform-style: preserve-3d;
+  transform: rotateX(calc(7deg + var(--rx))) rotateY(calc(-11deg + var(--ry)));
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+  box-shadow: 16px 16px 0 -1px var(--navy), 30px 38px 44px -26px rgba(58, 14, 25, .6); /* lembar maroon di belakang */
+}
+.hero-stage.tilting .hero-board { transition-duration: .12s; }
+.hero-board::after { /* lapisan amber tipis di sudut */
+  content: ""; position: absolute; right: -1px; top: -1px; width: 56px; height: 56px; border-top: 4px solid var(--orange); border-right: 4px solid var(--orange); border-radius: 0 var(--r-md) 0 0; pointer-events: none;
+}
+.hero-art { position: relative; display: block; width: 100%; height: auto; overflow: visible; transform: translateZ(26px); }
+.hero-cap { margin: 34px 4px 0; color: var(--muted); font-size: .86rem; font-weight: 600; min-height: 1.4em; transition: opacity var(--d2) ease; }
+.hero-cap::before { content: "Gambar. "; color: var(--amber-ink); font-weight: 700; }
+
+.ch-axis, .ch-guide, .ch-line { fill: none; stroke-linecap: round; }
+.ch-axis { stroke: var(--navy); stroke-width: 2; }
+.ch-guide { stroke: var(--muted); stroke-width: 1.25; stroke-dasharray: 4 5; }
+.ch-line { stroke-width: 4; }
+.ch-demand { stroke: var(--blue); }
+.ch-supply { stroke: var(--amber-ink); }
+.ch-ghost { stroke: var(--blue); stroke-width: 2; stroke-dasharray: 6 6; opacity: 0; transition: opacity var(--d3) ease; }
+.ch-label { fill: var(--muted); font: 600 15px var(--font-body); }
+.ch-name { fill: var(--ink); font: 700 15px var(--font-body); }
+.ch-dot { fill: var(--orange); stroke: var(--navy); stroke-width: 2.5; }
+.ch-ring { fill: none; stroke: var(--orange); stroke-width: 2; opacity: .6; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-text > * { animation: hup .75s var(--ease) both; }
+  .hero-text > :nth-child(2) { animation-delay: .08s; } .hero-text > :nth-child(3) { animation-delay: .16s; } .hero-text > :nth-child(4) { animation-delay: .24s; }
+  .hero h1 em::after { animation: underl .8s .7s var(--ease) both; }
+  .hero-board { animation: hboard 1.1s .1s var(--ease) both; }
+  .ch-axis, .ch-line:not(.ch-ghost) { stroke-dasharray: 1; stroke-dashoffset: 1; animation: chdraw .9s var(--ease) forwards; }
+  .ch-demand { animation-delay: .5s; animation-duration: 1.1s; }
+  .ch-supply { animation-delay: .8s; animation-duration: 1.1s; }
+  .ch-guide, .ch-dot, .ch-ring, .ch-name, .ch-label { animation: chfade .5s ease-out both; animation-delay: 1.9s; }
+  .ch-ring { transform-box: fill-box; transform-origin: center; animation: chring 2.6s 2.4s ease-out infinite; }
+}
+@keyframes hup { from { opacity: 0; transform: translateY(18px); } }
+@keyframes hboard { from { opacity: 0; transform: rotateX(22deg) rotateY(-28deg) translateY(24px); } }
+@keyframes underl { from { transform: scaleX(0); } }
+@keyframes chdraw { to { stroke-dashoffset: 0; } }
+@keyframes chfade { from { opacity: 0; } }
+@keyframes chring { 0% { transform: scale(.7); opacity: .7; } 70%, 100% { transform: scale(2); opacity: 0; } }
+
+/* ---------- 2. Fitur: tiga kolom bergaris, tanpa kartu ---------- */
+.feature-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-bottom: clamp(56px, 8vw, 96px); counter-reset: ft; border-top: 2px solid var(--navy); }
+.feature { counter-increment: ft; padding: 22px 28px 4px 0; }
+.feature + .feature { padding-left: 28px; border-left: 1px solid var(--line); }
+.feature::before { display: none; display: block; margin-bottom: 18px; font: 700 .8rem var(--font-display); letter-spacing: .12em; color: var(--amber-ink); }
+.feature h3 { margin: 0 0 8px; font-size: 1.2rem; }
+.feature p { max-width: 34ch; margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.65; }
+
+/* ---------- 3. Daftar materi ---------- */
+#p-home .sec-title { margin: 0 0 var(--s5); }
+.topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 0; border-top: 2px solid var(--navy); counter-reset: tp; }
+.topic-grid .empty { grid-column: 1 / -1; margin: 16px 0 0; }
+.topic {
+  counter-increment: tp; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+  min-height: 118px; padding: 18px 20px 18px 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--navy);
+  font-weight: 600; line-height: 1.4; text-decoration: none; overflow-wrap: break-word;
+  transition: background-color var(--d1) ease, padding var(--d2) var(--ease), box-shadow var(--d2) var(--ease);
+}
+.topic::before { display: none; font: 700 .74rem var(--font-display); letter-spacing: .12em; color: var(--muted); transition: color var(--d1) ease; }
+.topic::after { content: "→"; position: absolute; right: 18px; top: 16px; color: var(--blue); opacity: 0; transform: translateX(-6px); transition: opacity var(--d1) ease, transform var(--d2) var(--ease); }
+.topic:hover { padding-left: 14px; background: rgba(255, 252, 246, .9); box-shadow: inset 3px 0 0 var(--orange); }
+.topic:hover::before { color: var(--amber-ink); }
+.topic:hover::after { opacity: 1; transform: none; }
+.topic .tag { align-self: flex-start; }
+
+/* ---------- Hasil pencarian ---------- */
+#p-hasil .sec-title { margin: 0; }
+.search-info { margin: 4px 0 var(--s5); color: var(--muted); font-size: .92rem; }
+#hasil { border-top: 2px solid var(--navy); }
+.result { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; gap: 8px 16px; padding: 14px 12px 14px 4px; border-bottom: 1px solid var(--line); transition: background-color var(--d1) ease, box-shadow var(--d2) var(--ease); animation: rise .4s var(--ease) both; }
+.result:hover { background: rgba(255, 252, 246, .9); box-shadow: inset 3px 0 0 var(--orange); }
+.result .tag { text-align: center; }
+.result-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.45; overflow-wrap: anywhere; }
+
+/* ---------- Responsif ---------- */
+@media (max-width: 1000px) {
+  .hero { grid-template-columns: 1fr; margin-bottom: 56px; }
+  .hero-stage { max-width: 560px; margin-right: 18px; }
+}
+@media (max-width: 760px) {
+  .feature-row { grid-template-columns: 1fr; }
+  .feature, .feature + .feature { padding: 20px 0; border-left: 0; }
+  .feature + .feature { border-top: 1px solid var(--line); }
+  .feature::before { margin-bottom: 8px; }
+}
+@media (max-width: 560px) {
+  .hero-board { padding: 12px; transform: rotateX(5deg) rotateY(-7deg); }
+  .hero .row .btn { flex: 1 1 100%; }
+  .result { grid-template-columns: auto minmax(0, 1fr); }
+  .result .btn { grid-column: 1 / -1; }
+}

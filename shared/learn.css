@@ -1,0 +1,120 @@
+/* ================================================
+   KOMPONEN BELAJAR BERSAMA (shared/learn.css)
+   Dipakai halaman Materi (mke) dan Teaching Mode (tm):
+   tab, tata letak simulasi, grafik, angka hasil, langkah
+   hitung, daftar baris, dan layar presentasi.
+   ================================================ */
+
+/* ---------- Judul bagian ---------- */
+.page > .sec-title { margin: 0 0 var(--s5); }
+main .bar { margin-bottom: var(--s4); }
+main .bar .sec-title { margin: 0; }
+main .lead { margin: -4px 0 var(--s5); }
+.sub-title { margin: 0; font-size: 1.3rem; }
+
+/* ---------- Daftar baris ---------- */
+.stack { border-top: 2px solid var(--navy); }
+.row-card > div:first-child { flex: 1 1 280px; min-width: 0; }
+.row-card b { display: block; font-size: 1.02rem; line-height: 1.4; overflow-wrap: break-word; }
+.row-card small { margin-top: 3px; font-size: .875rem; line-height: 1.5; overflow-wrap: anywhere; }
+.row-card .row { flex: none; gap: 8px; align-items: center; }
+.row-card .btn { padding: 7px 14px; font-size: .86rem; min-height: 36px; }
+.row-card .btn[data-act^="del"] { color: var(--bad); }
+.row-card .btn[data-act^="del"]:hover { background: #fbeceb; border-color: #e5b7b3; }
+
+/* ---------- Tab: garis bawah amber yang bergeser ---------- */
+.tabs { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 0 0 var(--s5); border-bottom: 1px solid var(--line-strong); }
+.tab {
+  position: relative; padding: 12px 2px 14px; border: 0; background: transparent; color: var(--muted);
+  font-size: .94rem; font-weight: 700; cursor: pointer; transition: color var(--d1) ease;
+}
+.tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform var(--d2) var(--ease); }
+.tab:hover { color: var(--navy); }
+.tab.on { color: var(--navy); }
+.tab.on::after { transform: scaleX(1); }
+#mManual:not([hidden]), #mEq:not([hidden]) { animation: panelin var(--d2) var(--ease); }
+@keyframes panelin { from { opacity: 0; transform: translateX(-8px); } }
+
+/* ---------- Tata letak simulasi ---------- */
+.sim-layout { display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); gap: var(--s5); align-items: start; }
+.sim-controls, .sim-output { display: flex; flex-direction: column; gap: var(--s4); min-width: 0; }
+.sim-layout .card { padding: 20px; }
+.sim-layout .sim-controls .card { border-top: 3px solid var(--navy); border-radius: var(--r-md); }
+.sim-layout .card h3 { margin-bottom: var(--s4); font-size: 1.05rem; }
+#btnShow, #btnReset { width: 100%; }
+.checks { gap: 0 12px; margin-bottom: 8px; }
+.checks label { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
+.checks input { width: 16px; height: 16px; margin: 0; accent-color: var(--blue); }
+
+/* ---------- Grafik: kertas berpetak ---------- */
+.chart-box { position: relative; }
+.chart-card { overflow: hidden; padding: 16px; border-radius: var(--r-md); background-color: var(--surface); border-left: 4px solid var(--orange);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 28px 28px; }
+.chart-card .chart-box { height: 420px; width: 100%; overflow: hidden; }
+.chart-box.big { height: 100%; }
+.chart-card canvas { max-width: 100%; }
+
+/* ---------- Angka hasil: tipografi data, bukan kotak ---------- */
+.chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s4); }
+.chip { padding: 12px 4px 4px 0; border: 0; border-top: 2px solid var(--navy); background: transparent; animation: rise .4s var(--ease) both; }
+.chip small { display: block; color: var(--muted); font-size: .76rem; font-weight: 600; letter-spacing: .02em; }
+.chip b { display: block; margin-top: 2px; font: 700 1.5rem/1.2 var(--font-display); letter-spacing: -.02em; color: var(--navy); overflow-wrap: anywhere; }
+.chip.bad { border-top-color: var(--bad); } .chip.bad b { color: var(--bad); }
+.chip.ok { border-top-color: var(--ok); } .chip.ok b { color: var(--ok); }
+.chip:nth-child(3) { border-top-color: var(--orange); }
+
+/* ---------- Langkah hitung ---------- */
+.steps { display: flex; flex-direction: column; gap: var(--s4); margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.steps li { position: relative; padding-left: 46px; counter-increment: s; animation: rise .4s var(--ease) both; }
+.steps li:nth-child(2) { animation-delay: 60ms; } .steps li:nth-child(3) { animation-delay: 120ms; } .steps li:nth-child(n+4) { animation-delay: 180ms; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-sm); background: var(--navy); color: var(--orange); font: 700 .95rem var(--font-display); }
+.steps b { display: block; margin-bottom: 6px; color: var(--navy); }
+.eq { padding: 10px 14px; border: 1px solid var(--line); border-left: 3px solid var(--orange); border-radius: var(--r-sm); background: var(--paper); font-family: ui-monospace, Consolas, monospace; font-size: .9rem; line-height: 1.85; overflow-x: auto; }
+
+.badge { display: inline-block; margin-bottom: 8px; padding: 3px 10px; border-radius: var(--r-sm); font-size: .76rem; font-weight: 700; }
+.badge.shift { background: #fbf1d9; color: #7a4e00; }
+.badge.move { background: var(--soft); color: var(--blue-dark); }
+#explain h3 { margin-bottom: 8px; font-size: 1.15rem; }
+#explain p { max-width: 72ch; margin: 0 0 8px; color: var(--ink); line-height: 1.65; }
+
+dialog h4 { margin: 16px 0 6px; color: var(--navy); font-size: 1rem; }
+dialog p, dialog li { line-height: 1.65; }
+dialog ul { margin: 0 0 12px; padding-left: 20px; }
+
+/* ---------- Layar presentasi ----------
+   Sengaja berbeda dari halaman biasa: gelap, besar, sedikit hiasan. */
+.teach {
+  position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; gap: 14px; padding: 22px 36px 24px;
+  background: var(--ink-deep); color: #fff;
+}
+.teach[hidden] { display: none; }
+.teach-progress { position: absolute; left: 0; right: 0; top: 0; height: 4px; background: rgba(255, 252, 246, .12); }
+.teach-progress i { display: block; height: 100%; width: 0; background: var(--orange); transition: width var(--d3) var(--ease); }
+.teach-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.teach h2 { margin-top: 10px; color: #fff; font-size: clamp(1.7rem, 3.4vw, 2.8rem); letter-spacing: -.03em; }
+.pill { display: inline-block; padding: 3px 12px; border-radius: var(--r-sm); background: var(--orange); color: var(--ink-deep); font-size: .82rem; font-weight: 800; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.teach-text { min-height: 2.6em; max-width: 90ch; color: #ecd5d9; font-size: clamp(1.1rem, 1.9vw, 1.5rem); line-height: 1.5; }
+.teach-stage {
+  position: relative; flex: 1; min-height: 0; padding: 18px; border-radius: var(--r-md); background-color: var(--surface); color: var(--ink);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 36px 36px;
+  border-left: 6px solid var(--orange);
+}
+.teach-stage.text { display: flex; padding: clamp(24px, 4vw, 56px); overflow: auto; }
+.teach-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.teach .btn { padding: 12px 26px; font-size: 1.05rem; min-height: 50px; }
+.teach .btn.primary { background: var(--orange); border-color: var(--orange); color: var(--ink-deep); }
+.teach .btn.primary:hover { background: #f4c668; border-color: #f4c668; }
+#sPh { max-width: 66ch; margin: auto; line-height: 1.5; text-align: left; white-space: pre-line; font-family: var(--font-display); font-weight: 500; letter-spacing: -.01em; }
+.teach.swap #sTitle, .teach.swap #sText, .teach.swap .teach-stage { animation: slidein .42s var(--ease) both; }
+.teach.swap #sText { animation-delay: .05s; } .teach.swap .teach-stage { animation-delay: .09s; }
+@keyframes slidein { from { opacity: 0; transform: translateX(22px); } }
+
+/* ---------- Responsif ---------- */
+@media (max-width: 1000px) { .sim-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .teach { padding: 16px 14px 18px; } }
+@media (max-width: 700px) { .chart-card .chart-box { height: 320px; } .chip b { font-size: 1.3rem; } .teach .btn { padding: 10px 16px; font-size: .95rem; } }
+@media (max-width: 560px) {
+  .tabs { gap: 0 20px; } .tab { flex: none; font-size: .88rem; }
+  .row-card .row { width: 100%; } .row-card .row .btn { flex: 1 1 auto; }
+  .teach-bar .btn { flex: 1 1 40%; }
+}

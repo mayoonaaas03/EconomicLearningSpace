@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bank Soal - EconView</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../shared/global.css" />
+    <link rel="stylesheet" href="../navbar/navbar.css" />
+    <link rel="stylesheet" href="bo.css" />
+  </head>
+  <body>
+    <div class="app">
+      <div id="sidebar-container"></div>
+
+      <div class="main">
+        <div id="topbar-container"></div>
+
+        <main>
+          <!-- MENU UTAMA BANK SOAL -->
+          <section class="page active" id="p-bank">
+            <span class="eyebrow">Kelola dan pakai</span>
+            <h2 class="sec-title">Bank Soal</h2>
+            <div class="grid two">
+              <button class="card opt" data-go="soal">
+                <h3>Kumpulan Soal Guru</h3>
+                <p class="muted">
+                  Soal pilihan ganda, esai, dan perhitungan dengan kunci dan
+                  filter materi.
+                </p>
+              </button>
+              <button class="card opt" data-go="quiz">
+                <h3>Quiz / Evaluasi</h3>
+                <p class="muted">
+                  Tautan ke Quizizz, Kahoot!, Google Forms, dan tautan kuis
+                  milikmu.
+                </p>
+              </button>
+            </div>
+          </section>
+
+          <!-- KUMPULAN SOAL GURU -->
+          <section class="page" id="p-soal">
+            <div class="bar">
+              <h2 class="sec-title">Kumpulan Soal Guru</h2>
+              <div class="row">
+                <button class="btn" data-act="reset-s">Pulihkan soal bawaan</button>
+                <button class="btn" data-act="ai-soal">Buat Soal dengan AI</button>
+                <button class="btn primary" data-act="add-s">Tambah Soal</button>
+              </div>
+            </div>
+            <div class="filters">
+              <label>Materi<select id="fBab"></select></label>
+              <label>Jenis soal
+                <select id="fJenis">
+                  <option value="">Semua jenis</option>
+                  <option value="pg">Pilihan ganda</option>
+                  <option value="esai">Esai</option>
+                  <option value="hitung">Perhitungan</option>
+                </select>
+              </label>
+              <label>Cari kata<input id="fQ" placeholder="Kata dalam soal" /></label>
+            </div>
+            <p class="result-count" id="soalCount" aria-live="polite"></p>
+            <div class="stack" id="soalList"></div>
+          </section>
+
+          <!-- QUIZ / EVALUASI -->
+          <section class="page" id="p-quiz">
+            <div class="bar">
+              <h2 class="sec-title">Quiz / Evaluasi</h2>
+              <button class="btn primary" data-act="add-link">Tambah Tautan Kuis</button>
+            </div>
+            <div class="grid three" id="quizList"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <dialog id="dlg"><div id="dlgBody"></div></dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script src="../shared/supabase.js"></script>
+    <script src="../shared/core.js"></script>
+    <script src="../navbar/navbar.js"></script>
+    <script src="bo.js"></script>
+    <script src="../shared/motion.js"></script>
+  </body>
+</html>

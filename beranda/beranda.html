@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Beranda - ELS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../shared/global.css" />
+    <link rel="stylesheet" href="../navbar/navbar.css" />
+    <link rel="stylesheet" href="beranda.css" />
+  </head>
+  <body>
+    <div class="app">
+      <div id="sidebar-container"></div>
+
+      <div class="main">
+        <div id="topbar-container"></div>
+
+        <main>
+          <section class="page active" id="p-home">
+
+            <!-- 1. Pengantar + pintu masuk utama -->
+            <div class="hero">
+              <div class="hero-text">
+                <span class="eyebrow">Ekonomi kelas 10</span>
+                <h1>Pahami Konsepnya, <em>Lihat Kurvanya!</em></h1>
+                <p>
+                  Economic Learning Space membantu guru ekonomi kelas 10 menyiapkan perangkat
+                  ajar, menjelaskan kurva permintaan dan penawaran, serta
+                  mengelola materi dan soal sendiri.
+                </p>
+                <div class="row">
+                  <a class="btn primary" href="../materi%20konsep%20ekonomi/mke.html">Materi Konsep Ekonomi</a>
+                  <a class="btn" href="../teacingmode/tm.html">Teaching Mode</a>
+                  <a class="btn ghost" href="../bankosal/bo.html">Bank Soal</a>
+                </div>
+              </div>
+
+              <figure class="hero-stage" data-tilt="4">
+                <div class="hero-board">
+                  <svg class="hero-art" viewBox="0 0 440 300" role="img"
+                       aria-label="Grafik permintaan dan penawaran bertemu di titik keseimbangan, lalu bergeser ketika permintaan bertambah">
+                    <path class="ch-axis" d="M36 20V260H420" pathLength="1" />
+                    <text class="ch-label" x="44" y="16">Harga</text>
+                    <text class="ch-label" x="420" y="284" text-anchor="end">Jumlah</text>
+
+                    <path class="ch-guide" id="hGuide" d="M36 130H190V260" />
+                    <text class="ch-label" x="28" y="135" text-anchor="end">P*</text>
+                    <text class="ch-label" id="hQ" x="190" y="282" text-anchor="middle">Q*</text>
+
+                    <path class="ch-line ch-ghost" id="hGhost" d="M60 40L320 220" />
+                    <path class="ch-line ch-demand" id="hDemand" d="M60 40L320 220" pathLength="1" />
+                    <path class="ch-line ch-supply" d="M60 220L320 40" pathLength="1" />
+                    <text class="ch-name" x="328" y="226">Permintaan</text>
+                    <text class="ch-name" x="328" y="48">Penawaran</text>
+
+                    <circle class="ch-ring" id="hRing" cx="190" cy="130" r="13" />
+                    <circle class="ch-dot" id="hDot" cx="190" cy="130" r="7" />
+                  </svg>
+                </div>
+                <figcaption class="hero-cap" id="heroCap">Keseimbangan pasar: Qd = Qs</figcaption>
+              </figure>
+            </div>
+
+            <!-- 2. Yang bisa dilakukan -->
+            <div class="feature-row">
+              <div class="feature" data-reveal>
+                <h3>Dua mode simulasi</h3>
+                <p>Atur kurva manual tanpa angka, atau masukkan persamaan untuk soal hitungan.</p>
+              </div>
+              <div class="feature" data-reveal>
+                <h3>Konten bersama</h3>
+                <p>Tambah, ubah, dan hapus materi, soal, modul, serta presentasi sendiri.</p>
+              </div>
+              <div class="feature" data-reveal>
+                <h3>Siap di proyektor</h3>
+                <p>PPT interaktif layar penuh dengan grafik yang muncul bertahap.</p>
+              </div>
+            </div>
+
+            <!-- 3. Daftar materi -->
+            <div class="home-section">
+              <span class="eyebrow">Daftar materi</span>
+              <h2 class="sec-title">Ringkasan materi kelas 10</h2>
+              <div class="topic-grid" id="homeList"></div>
+            </div>
+          </section>
+
+          <section class="page" id="p-hasil">
+            <div class="bar">
+              <h2 class="sec-title">Hasil pencarian</h2>
+              <button class="btn small" id="btnCloseSearch">Tutup pencarian</button>
+            </div>
+            <p class="search-info" id="hasilInfo"></p>
+            <div class="stack" id="hasil"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script src="../shared/supabase.js"></script>
+    <script src="../shared/core.js"></script>
+    <script src="../navbar/navbar.js"></script>
+    <script src="beranda.js"></script>
+    <script src="../shared/motion.js"></script>
+  </body>
+</html>

@@ -1,0 +1,87 @@
+/* ================================================
+   BANK SOAL & QUIZ (bo.css)
+   Bergantung pada shared/global.css
+   ================================================ */
+.page > .sec-title { margin: 0 0 var(--s5); }
+main .bar { margin-bottom: var(--s4); }
+main .bar .sec-title { margin: 0; }
+
+/* ---------- Filter: baris alat, bukan kartu ---------- */
+.filters {
+  display: grid; grid-template-columns: minmax(0, 1fr) 220px minmax(0, 1fr); gap: 0 var(--s4); align-items: end;
+  padding: var(--s4) 0 var(--s2); margin-bottom: var(--s3); border-top: 2px solid var(--navy); border-bottom: 1px solid var(--line);
+}
+.result-count { margin: 0 0 var(--s3); color: var(--muted); font-size: .86rem; font-weight: 600; }
+.result-count:empty { display: none; }
+
+/* ---------- Daftar soal ---------- */
+#soalList { border-top: 0; counter-reset: sq; }
+details.item { counter-increment: sq; position: relative; border-bottom: 1px solid var(--line); background: transparent; padding: 0 12px 0 0; transition: background-color var(--d1) ease; animation: rise .4s var(--ease) both; }
+details.item::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--navy); opacity: 0; transition: opacity var(--d1) ease; }
+details.item[data-j="esai"]::before { background: var(--orange); } details.item[data-j="hitung"]::before { background: var(--blue); }
+details.item:hover { background: rgba(255, 252, 246, .8); }
+details.item[open] { background: var(--surface); }
+details.item:hover::before, details.item[open]::before { opacity: 1; }
+details.item > summary { display: flex; align-items: baseline; gap: 14px; padding: 16px 0 16px 18px; color: var(--navy); font-weight: 600; line-height: 1.45; list-style: none; cursor: pointer; }
+details.item > summary::-webkit-details-marker { display: none; }
+details.item > summary::before { display: none; flex: none; min-width: 26px; font: 700 .76rem var(--font-display); letter-spacing: .1em; color: var(--muted); }
+details.item > summary::after { content: ""; flex: none; align-self: center; width: 8px; height: 8px; margin: 0 4px 3px auto; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform var(--d2) var(--ease); }
+details.item[open] > summary::after { margin-bottom: 0; transform: rotate(-135deg); }
+details.item > summary .tag { flex: none; min-width: 108px; text-align: center; }
+.item-q { min-width: 0; overflow-wrap: anywhere; }
+details.item[open] > .body { animation: panelin var(--d2) var(--ease); }
+details.item .body { padding: 4px 0 20px 58px; }
+.item-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--s3); }
+.item-full { max-width: 70ch; margin: 0 0 var(--s3); line-height: 1.7; overflow-wrap: break-word; }
+details.item ol { display: grid; gap: 6px; margin: 0 0 var(--s3); padding-left: 24px; line-height: 1.55; }
+details.item ol li::marker { color: var(--amber-ink); font-weight: 700; }
+details.key { margin: var(--s3) 0 var(--s4); padding: 10px 16px; border-left: 3px solid var(--orange); background: var(--soft); border-radius: 0 var(--r-md) var(--r-md) 0; }
+details.key summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+details.key p { max-width: 70ch; margin: 8px 0 4px; line-height: 1.65; overflow-wrap: break-word; }
+.item-actions { gap: 8px; }
+.item-actions .btn { padding: 7px 14px; font-size: .86rem; min-height: 36px; }
+.item-actions .btn[data-act^="del"] { color: var(--bad); }
+.item-actions .btn[data-act^="del"]:hover { background: #fbeceb; border-color: #e5b7b3; }
+
+/* ---------- Quiz / evaluasi ---------- */
+.quiz-card { position: relative; display: flex; flex-direction: column; min-height: 230px; border-top: 3px solid var(--navy); border-radius: var(--r-md); transition: transform var(--d2) var(--ease), box-shadow var(--d2) var(--ease), border-color var(--d1) ease; }
+.quiz-card:hover { transform: translateY(-3px); border-top-color: var(--orange); box-shadow: 0 16px 28px -18px rgba(58, 14, 25, .5); }
+.quiz-card h3 { margin: 0 0 4px; font-size: 1.25rem; }
+.quiz-card p { margin: 0; line-height: 1.55; }
+.quiz-card .row { margin-top: auto; padding-top: var(--s4); }
+.quiz-card .btn { padding: 7px 14px; font-size: .86rem; min-height: 36px; }
+.quiz-card .btn[data-act^="del"] { color: var(--bad); }
+.brandlogo { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: var(--s4); border-radius: 12px 12px 12px 2px; background: var(--navy); color: var(--orange); font: 800 1.35rem var(--font-display); }
+
+/* ---------- Generator soal AI (dialog) ---------- */
+dialog p { line-height: 1.6; }
+.dlg-sub { margin: var(--s5) 0 var(--s2); padding-top: var(--s4); border-top: 1px solid var(--line); }
+.ai-actions { gap: 8px; margin-top: 4px; }
+.ai-actions .btn { padding: 9px 16px; font-size: .9rem; }
+.ai-preview { display: block; width: 100%; margin: 8px 0; padding: 10px 12px; border: 1.5px solid var(--line-strong); border-radius: var(--r-md); background: var(--paper); font: .85rem/1.5 ui-monospace, Consolas, monospace; }
+.aiq { display: flex; align-items: flex-start; gap: 12px; margin: 8px 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md); font-weight: 400; color: var(--ink); line-height: 1.55; cursor: pointer; transition: border-color var(--d1) ease, background-color var(--d1) ease; }
+.aiq:hover { border-color: var(--navy); background: #fff; }
+.aiq input { flex: none; width: 16px; height: 16px; margin: 4px 0 0; accent-color: var(--blue); }
+.aiq-body { display: block; min-width: 0; overflow-wrap: anywhere; }
+.aiq-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.aiq-q { display: block; }
+.aiq-body ol { margin: 6px 0; padding-left: 22px; }
+.aiq-key { display: block; margin-top: 6px; color: var(--muted); }
+label.chk { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+label.chk input { width: 16px; height: 16px; margin: 0; accent-color: var(--blue); }
+
+/* ---------- Dropdown JSON ---------- */
+.ai-json-dd { margin-top: var(--s4); }
+.ai-json { max-height: 260px; margin: 8px 0; padding: 10px 12px; overflow: auto; border: 1.5px solid var(--line-strong); border-radius: var(--r-md); background: var(--paper); font: .82rem/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ---------- Responsif ---------- */
+@media (max-width: 860px) { .filters { grid-template-columns: 1fr 1fr; } .filters label:last-child { grid-column: 1 / -1; } }
+@media (max-width: 560px) {
+  .filters { grid-template-columns: 1fr; }
+  details.item > summary { flex-wrap: wrap; row-gap: 6px; padding-left: 14px; }
+  details.item > summary .tag { min-width: 0; }
+  details.item > summary .item-q { flex: 1 1 100%; order: 3; }
+  details.item > summary::after { order: 2; }
+  details.item .body { padding-left: 14px; }
+  .item-actions .btn, .ai-actions .btn { flex: 1 1 auto; }
+}

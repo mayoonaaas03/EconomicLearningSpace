@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Teaching Mode - EconView</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../shared/global.css" />
+    <link rel="stylesheet" href="../navbar/navbar.css" />
+    <link rel="stylesheet" href="../shared/learn.css" />
+    <link rel="stylesheet" href="tm.css" />
+  </head>
+  <body>
+    <div class="app">
+      <div id="sidebar-container"></div>
+
+      <div class="main">
+        <div id="topbar-container"></div>
+
+        <main>
+          <!-- MENU UTAMA TEACHING MODE -->
+          <section class="page active" id="p-teach">
+            <span class="eyebrow">Ruang mengajar</span>
+            <h2 class="sec-title">Teaching Mode</h2>
+            <div class="grid two">
+              <button class="card opt" data-go="ppt">
+                <h3>PPT Interaktif</h3>
+                <p class="muted">
+                  Presentasi bertahap dengan grafik, layar penuh, dan tombol
+                  next previous. Unggah presentasi sendiri.
+                </p>
+              </button>
+              <button class="card opt" data-go="siswa">
+                <h3>Simulasi Kurva untuk Siswa</h3>
+                <p class="muted">
+                  Siswa membuat kurva sendiri langkah demi langkah: mengisi
+                  tabel, memplot titik, lalu mencari keseimbangan.
+                </p>
+              </button>
+            </div>
+          </section>
+
+          <!-- PPT INTERAKTIF -->
+          <section class="page" id="p-ppt">
+            <h2 class="sec-title">PPT Interaktif</h2>
+
+            <div class="card ppt-main">
+              <div class="ppt-main-text">
+                <h3>Langkah Membentuk Kurva Permintaan dan Penawaran</h3>
+                <p class="muted">
+                  Presentasi bawaan EconView dengan 13 slide: dari tabel harga
+                  dan jumlah, plot titik, kurva permintaan dan penawaran,
+                  sampai titik keseimbangan.
+                </p>
+              </div>
+              <button class="btn primary" data-act="start-ppt">Mulai presentasi</button>
+            </div>
+
+            <div class="ppt-section">
+              <div class="bar">
+                <h3 class="sub-title">Presentasi saya</h3>
+                <button class="btn primary" data-act="add-ppt">Upload Presentasi</button>
+              </div>
+              <p class="lead">
+                PDF dapat dibuka langsung. File PPT atau PPTX dapat diunduh
+                kembali, tetapi belum bisa ditampilkan di browser. Ekspor ke PDF
+                dari PowerPoint untuk menampilkannya di sini.
+              </p>
+              <div class="stack" id="pptList"></div>
+            </div>
+          </section>
+
+          <!-- SIMULASI KURVA UNTUK SISWA -->
+          <section class="page" id="p-siswa">
+            <div class="bar">
+              <h2 class="sec-title">Simulasi Kurva untuk Siswa</h2>
+              <button class="btn" id="stReset">Reset</button>
+            </div>
+            <p class="lead">
+              Tarik kurva langsung di grafik atau pakai slider untuk membentuk kurva, lalu tebak titik keseimbangannya.
+              Jawaban bisa dibuka dengan tombol di bawah grafik.
+            </p>
+
+            <div class="sim-layout">
+              <!-- Kiri: slider (tetap terlihat saat halaman digulir) -->
+              <div class="sim-controls">
+                <div class="card">
+                  <h3>Atur dengan slider</h3>
+                  <label>Geser kurva permintaan <output id="soA">120</output><input type="range" id="sA" min="60" max="180" step="1" value="120" /></label>
+                  <label>Kemiringan permintaan <output id="soB">2</output><input type="range" id="sB" min="0.5" max="5" step="0.1" value="2" /></label>
+                  <label>Geser kurva penawaran <output id="soC">20</output><input type="range" id="sC" min="-40" max="80" step="1" value="20" /></label>
+                  <label>Kemiringan penawaran <output id="soD">2</output><input type="range" id="sD" min="0.5" max="5" step="0.1" value="2" /></label>
+                  <p class="err" id="stErr" role="alert" hidden></p>
+                </div>
+              </div>
+
+              <!-- Kanan: grafik, angka, tebakan -->
+              <div class="sim-output">
+                <div class="card chart-card">
+                  <div class="chart-box"><canvas id="stChart"></canvas></div>
+                  <p class="muted drag-hint">Tarik garis permintaan atau penawaran pada grafik untuk menggesernya. Kemiringan diatur lewat slider.</p>
+                </div>
+
+                <div class="chips" id="stChips"></div>
+
+                <div class="card">
+                  <h3>Tebak titik keseimbangan</h3>
+                  <div class="guess-fields">
+                    <label>Harga keseimbangan (P)<input id="gP" inputmode="decimal" autocomplete="off" /></label>
+                    <label>Jumlah keseimbangan (Q)<input id="gQ" inputmode="decimal" autocomplete="off" /></label>
+                  </div>
+                  <div class="row">
+                    <button class="btn primary" id="stCheck">Periksa jawaban</button>
+                    <button class="btn" id="stReveal">Tampilkan jawaban</button>
+                  </div>
+                  <p id="stFeed" class="feedback" aria-live="polite"></p>
+                  <div class="checks">
+                    <label><input type="checkbox" id="scD" checked /> Kurva permintaan</label>
+                    <label><input type="checkbox" id="scS" checked /> Kurva penawaran</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- PRESENTASI LAYAR PENUH -->
+    <div class="teach" id="slides" hidden>
+      <div class="teach-progress" aria-hidden="true"><i id="sProg"></i></div>
+      <div class="teach-top">
+        <div>
+          <span class="pill" id="sNo"></span>
+          <h2 id="sTitle"></h2>
+        </div>
+        <button class="btn light" id="sExit">Keluar (Esc)</button>
+      </div>
+      <div class="teach-text" id="sText"></div>
+      <div class="teach-stage" id="sStage">
+        <div id="sTbl" class="sched-wrap" hidden></div>
+        <div class="chart-box big"><canvas id="sChart"></canvas></div>
+      </div>
+      <div class="teach-bar">
+        <button class="btn light" id="sPrev">Sebelumnya</button>
+        <button class="btn light" id="sFull">Layar penuh</button>
+        <button class="btn light" id="sDl">Unduh .pptx</button>
+        <button class="btn primary" id="sNext">Berikutnya</button>
+      </div>
+    </div>
+
+    <!-- VIEWER PDF -->
+    <div class="viewer" id="viewer" hidden>
+      <div class="bar">
+        <b id="vTitle"></b><button class="btn light" id="vClose">Tutup</button>
+      </div>
+      <iframe id="vFrame" title="Dokumen"></iframe>
+    </div>
+
+    <dialog id="dlg"><div id="dlgBody"></div></dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script src="../shared/supabase.js"></script>
+    <script src="../shared/core.js"></script>
+    <script src="../navbar/navbar.js"></script>
+    <script src="tm.js"></script>
+    <script src="../shared/motion.js"></script>
+  </body>
+</html>
