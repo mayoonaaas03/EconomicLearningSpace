@@ -1,0 +1,537 @@
+/* =========================================================
+   PELAKU EKONOMI & CIRCULAR FLOW
+   Mengikuti identitas visual EconView:
+   kertas krem, maroon, aksen amber, dan arus riil hijau.
+   ========================================================= */
+
+#p-pelaku {
+  --pe-bg: #faf6f4;
+  --pe-card: #ffffff;
+  --pe-ink: #3a0e19;
+  --pe-muted: #7a6469;
+  --pe-line: #eadfdf;
+  --pe-maroon: #7b1e2b;
+  --pe-gold: #c98a12;
+  --pe-green: #2b6f5e;
+  --pe-blue: #2f6fb0;
+  --pe-soft: #f2e8e7;
+}
+#p-pelaku .pelaku-intro { margin-bottom: var(--s4); }
+#p-pelaku .pelaku-intro .sec-title { margin-bottom: 10px; }
+#p-pelaku .pelaku-intro .lead { margin: 0 0 var(--s4); max-width: 78ch; }
+
+#p-pelaku .pe-overline {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--pe-gold);
+  font: 800 .7rem/1.2 var(--font-body);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+#p-pelaku .pe-model-card {
+  display: grid;
+  grid-template-columns: minmax(190px, .85fr) minmax(0, 1.7fr);
+  align-items: center;
+  gap: 22px;
+  padding: 20px 22px;
+  border: 1px solid var(--pe-line);
+  border-top: 3px solid var(--pe-ink);
+  border-radius: 12px;
+  background: var(--pe-card);
+}
+#p-pelaku .pe-model-copy h3 {
+  margin: 0 0 6px;
+  color: var(--pe-ink);
+  font-size: 1.18rem;
+}
+#p-pelaku .pe-model-copy p {
+  margin: 0;
+  max-width: 34ch;
+  color: var(--pe-muted);
+  font-size: .86rem;
+  line-height: 1.55;
+}
+#p-pelaku .pe-sector-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+#p-pelaku .pe-sector {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  min-height: 68px;
+  padding: 10px 12px;
+  border: 1px solid var(--pe-line);
+  border-radius: 12px;
+  background: var(--pe-bg);
+  color: var(--pe-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--d1) ease, border-color var(--d1) ease,
+    color var(--d1) ease, transform var(--d1) var(--ease), box-shadow var(--d2) var(--ease);
+}
+#p-pelaku .pe-sector:hover {
+  border-color: var(--pe-blue);
+  background: var(--pe-card);
+  transform: translateY(-2px);
+}
+#p-pelaku .pe-sector.active {
+  border-color: var(--pe-ink);
+  background: var(--pe-ink);
+  color: #fff;
+  box-shadow: inset 0 -3px 0 var(--pe-gold), 0 7px 16px -12px rgba(58, 14, 25, .22);
+}
+#p-pelaku .pe-sector-number {
+  flex: none;
+  color: var(--pe-gold);
+  font: 800 1.45rem/1 var(--font-display);
+  letter-spacing: -.06em;
+}
+#p-pelaku .pe-sector.active .pe-sector-number { color: var(--pe-gold); }
+#p-pelaku .pe-sector-label { display: block; min-width: 0; }
+#p-pelaku .pe-sector-label b {
+  display: block;
+  font: 700 .9rem/1.25 var(--font-display);
+  white-space: nowrap;
+}
+#p-pelaku .pe-sector-label small {
+  display: block;
+  margin-top: 3px;
+  color: var(--pe-muted);
+  font-size: .74rem;
+}
+#p-pelaku .pe-sector.active .pe-sector-label small { color: #d9bfc3; }
+
+#p-pelaku .pe-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 20px;
+  margin: 14px 2px 16px;
+  color: var(--pe-muted);
+  font-size: .79rem;
+}
+#p-pelaku .pe-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+#p-pelaku .pe-legend-line {
+  display: inline-block;
+  width: 25px;
+  height: 0;
+  border-top: 3px dashed;
+}
+#p-pelaku .pe-legend-line.money { border-color: var(--pe-maroon); }
+#p-pelaku .pe-legend-line.real { border-color: var(--pe-green); }
+#p-pelaku .pe-legend-hint { margin-left: auto; font-size: .76rem; }
+
+#p-pelaku .pe-diagram-card {
+  padding: 20px;
+  border: 1px solid var(--pe-line);
+  border-left: 5px solid var(--pe-gold);
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--pe-card);
+}
+#p-pelaku .pe-diagram-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+#p-pelaku .pe-diagram-head h3 {
+  margin: 0;
+  color: var(--pe-ink);
+  font-size: 1.3rem;
+}
+#p-pelaku .pe-diagram-head p {
+  margin: 5px 0 0;
+  color: var(--pe-muted);
+  font-size: .84rem;
+}
+#p-pelaku .pe-flow-status {
+  flex: none;
+  min-width: 112px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--pe-gold);
+  background: var(--pe-bg);
+  text-align: right;
+}
+#p-pelaku .pe-flow-status span {
+  display: block;
+  color: var(--pe-muted);
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+#p-pelaku .pe-flow-status strong {
+  display: block;
+  margin-top: 2px;
+  color: var(--pe-ink);
+  font: 800 .95rem/1.25 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+#p-pelaku .pe-progress {
+  height: 5px;
+  margin-top: 15px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--pe-soft);
+}
+#p-pelaku .pe-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--pe-gold);
+  transition: width var(--d2) var(--ease);
+}
+
+#p-pelaku .stage {
+  position: relative;
+  height: clamp(420px, 49vw, 570px);
+  margin: 16px 0 8px;
+  overflow: hidden;
+  perspective: 1100px;
+  touch-action: none;
+  cursor: grab;
+  border: 1px solid var(--pe-line);
+  border-radius: 12px;
+  background-color: var(--pe-bg);
+  background-image:
+    radial-gradient(circle at 50% 48%, rgba(201, 138, 18, .10), transparent 48%),
+    linear-gradient(rgba(58, 14, 25, .06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(58, 14, 25, .06) 1px, transparent 1px);
+  background-size: auto, 28px 28px, 28px 28px;
+}
+#p-pelaku .stage:active { cursor: grabbing; }
+#p-pelaku .plane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 600px;
+  height: 600px;
+  margin: -300px;
+  transform-style: preserve-3d;
+  transform-origin: center;
+}
+#p-pelaku .plane svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  border: 1px solid rgba(234, 223, 223, .95);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0 57%, #faf6f4 57% 100%);
+  box-shadow: 0 18px 36px -28px rgba(58, 14, 25, .10);
+}
+#p-pelaku .flow {
+  fill: none;
+  stroke-width: 3.5;
+  stroke-dasharray: 10 7;
+  cursor: pointer;
+  animation: pe-flow-run 1.1s linear infinite;
+  transition: opacity var(--d1) ease, stroke-width var(--d1) ease, filter var(--d1) ease;
+}
+#p-pelaku .flow.u { stroke: var(--pe-maroon); }
+#p-pelaku .flow.b { stroke: var(--pe-green); }
+#p-pelaku .flow.dim { opacity: .13; }
+#p-pelaku .flow.hi {
+  stroke-width: 7;
+  filter: drop-shadow(0 0 4px rgba(201, 138, 18, .55));
+}
+@keyframes pe-flow-run { to { stroke-dashoffset: -17; } }
+
+#p-pelaku .node {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 116px;
+  height: 68px;
+  margin: -34px -58px;
+  padding: 7px 9px;
+  border: 1px solid rgba(58, 14, 25, .10);
+  border-bottom: 4px solid var(--pe-gold);
+  border-radius: 10px;
+  background: var(--pe-ink);
+  color: #fff;
+  font: 800 12px/1.25 var(--font-body);
+  text-align: center;
+  box-shadow: 0 10px 20px -12px rgba(58, 14, 25, .22);
+  transform-origin: 50% 50%;
+  cursor: pointer;
+  transition: box-shadow var(--d1) ease, filter var(--d1) ease;
+}
+#p-pelaku .node:hover,
+#p-pelaku .node:focus-visible {
+  z-index: 8;
+  filter: brightness(1.08);
+  box-shadow: 0 13px 22px -10px rgba(58, 14, 25, .22);
+}
+#p-pelaku .node.market {
+  border-bottom-color: #a8700a;
+  background: var(--pe-gold);
+  color: var(--pe-ink);
+}
+#p-pelaku .flow-label {
+  position: absolute;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 122px;
+  min-height: 38px;
+  margin: -19px -61px;
+  padding: 6px 8px;
+  border: 1px solid var(--pe-line);
+  border-left: 4px solid;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .98);
+  color: var(--pe-ink);
+  box-shadow: 0 7px 18px rgba(58, 14, 25, .10);
+  font: 800 10px/1.2 var(--font-body);
+  text-align: center;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+}
+#p-pelaku .flow-label.u { border-left-color: var(--pe-maroon); }
+#p-pelaku .flow-label.b { border-left-color: var(--pe-green); }
+
+#p-pelaku .pe-stage-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--pe-muted);
+  font-size: .77rem;
+}
+#p-pelaku .pe-hint-mark {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pe-gold);
+  box-shadow: 0 0 0 3px rgba(201, 138, 18, .18);
+}
+#p-pelaku .pe-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 17px;
+  padding-top: 15px;
+  border-top: 1px solid var(--pe-line);
+}
+#p-pelaku .pe-control-main { display: flex; flex-wrap: wrap; gap: 8px; }
+#p-pelaku .pe-controls .btn { min-height: 40px; border-radius: 8px; }
+#p-pelaku #prev:disabled { opacity: .42; cursor: not-allowed; }
+#p-pelaku #spin { background: var(--pe-bg); }
+
+#p-pelaku #info[hidden] { display: none !important; }
+#p-pelaku .flow-info {
+  margin: 16px 0;
+  padding: 22px;
+  border-left: 5px solid var(--pe-gold);
+  border-radius: 12px;
+  background: var(--pe-card);
+  animation: panelin var(--d2) var(--ease);
+}
+#p-pelaku .flow-info-tag {
+  display: inline-block;
+  margin-bottom: 7px;
+  color: var(--pe-gold);
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+#p-pelaku .flow-info h3 {
+  margin: 0 0 12px;
+  color: var(--pe-ink);
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+#p-pelaku .flow-info-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  line-height: 1.65;
+}
+#p-pelaku .flow-info-content > p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--pe-ink);
+}
+#p-pelaku .flow-info-content > p + p {
+  margin-top: -5px;
+  color: var(--pe-muted);
+  font-size: .88rem;
+}
+#p-pelaku .flow-info-example,
+#p-pelaku .flow-info-task {
+  min-width: 0;
+  margin-top: 3px;
+  padding: 13px 15px;
+  border: 1px solid var(--pe-line);
+  border-left: 3px solid var(--pe-blue);
+  border-radius: 12px;
+  background: var(--pe-bg);
+  font-size: .9rem;
+}
+#p-pelaku .flow-info-task { border-left-color: var(--pe-gold); }
+#p-pelaku .flow-info-example p,
+#p-pelaku .flow-info-task p { margin: 5px 0 0; }
+
+#p-pelaku .pe-list-card {
+  margin-top: 16px;
+  padding: 20px 22px;
+  border: 1px solid var(--pe-line);
+  border-top: 3px solid var(--pe-ink);
+  border-radius: 12px;
+  background: var(--pe-card);
+}
+#p-pelaku .pe-list-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+#p-pelaku .pe-list-head h3 {
+  margin: 0;
+  color: var(--pe-ink);
+  font-size: 1.2rem;
+}
+#p-pelaku .pe-list-head p {
+  max-width: 42ch;
+  margin: 0;
+  color: var(--pe-muted);
+  font-size: .82rem;
+  text-align: right;
+}
+#p-pelaku .pe-flow-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 17px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: pe-flow;
+}
+#p-pelaku .pe-flow-list li {
+  min-width: 0;
+  counter-increment: pe-flow;
+}
+#p-pelaku .pe-flow-list button {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 10px;
+  width: 100%;
+  min-height: 64px;
+  padding: 9px 11px;
+  border: 1px solid var(--pe-line);
+  border-left: 3px solid transparent;
+  border-radius: 12px;
+  background: var(--pe-bg);
+  color: var(--pe-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--d1) ease, border-color var(--d1) ease, box-shadow var(--d2) var(--ease);
+}
+#p-pelaku .pe-flow-list button::before {
+  content: counter(pe-flow, decimal-leading-zero);
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--pe-soft);
+  color: var(--pe-ink);
+  font: 800 .72rem var(--font-display);
+}
+#p-pelaku .pe-flow-item-title {
+  display: block;
+  min-width: 0;
+  color: var(--pe-ink);
+  font-size: .83rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+#p-pelaku .pe-flow-list button small {
+  display: block;
+  margin-top: 3px;
+  color: var(--pe-muted);
+  font-size: .7rem;
+  line-height: 1.25;
+}
+#p-pelaku .pe-flow-list button:hover {
+  border-color: var(--pe-line);
+  background: var(--pe-card);
+}
+#p-pelaku .pe-flow-list button.active {
+  border-color: var(--pe-line);
+  border-left-color: var(--pe-gold);
+  background: var(--pe-card);
+  box-shadow: 0 5px 14px -12px rgba(58, 14, 25, .16);
+}
+#p-pelaku .pe-flow-list button.active::before {
+  background: var(--pe-ink);
+  color: var(--pe-gold);
+}
+#p-pelaku .pe-flow-list button.active .pe-flow-item-title { color: var(--pe-blue); }
+
+@media (max-width: 1000px) {
+  #p-pelaku .pe-model-card { grid-template-columns: 1fr; }
+  #p-pelaku .pe-model-copy p { max-width: 70ch; }
+}
+@media (max-width: 700px) {
+  #p-pelaku .pe-sector-tabs { grid-template-columns: 1fr; }
+  #p-pelaku .pe-sector { min-height: 56px; }
+  #p-pelaku .pe-legend-hint { flex-basis: 100%; margin-left: 0; }
+  #p-pelaku .pe-diagram-card { padding: 14px; }
+  #p-pelaku .pe-diagram-head { align-items: flex-start; }
+  #p-pelaku .pe-diagram-head h3 { font-size: 1.12rem; }
+  #p-pelaku .pe-diagram-head p { max-width: 40ch; font-size: .78rem; }
+  #p-pelaku .pe-flow-status { min-width: 94px; padding: 7px 8px; }
+  #p-pelaku .stage { height: 430px; }
+  #p-pelaku .pe-flow-list { grid-template-columns: 1fr; }
+  #p-pelaku .pe-list-head { align-items: flex-start; flex-direction: column; }
+  #p-pelaku .pe-list-head p { text-align: left; }
+}
+@media (max-width: 480px) {
+  #p-pelaku .pe-model-card { padding: 16px; }
+  #p-pelaku .pe-diagram-head { flex-direction: column; }
+  #p-pelaku .pe-flow-status { align-self: flex-start; }
+  #p-pelaku .stage { height: 400px; }
+  #p-pelaku .node {
+    width: 90px;
+    height: 60px;
+    margin: -30px -45px;
+    padding: 5px 6px;
+    font-size: 10px;
+  }
+  #p-pelaku .flow-label {
+    width: 100px;
+    min-height: 34px;
+    margin: -17px -50px;
+    padding: 5px 6px;
+    font-size: 9px;
+  }
+  #p-pelaku .pe-controls { align-items: stretch; }
+  #p-pelaku .pe-spin, #p-pelaku .pe-control-main { width: 100%; }
+  #p-pelaku .pe-control-main .btn { flex: 1 1 auto; padding-inline: 10px; font-size: .8rem; }
+  #p-pelaku .flow-info-content { grid-template-columns: 1fr; }
+  #p-pelaku .flow-info-content > p { grid-column: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #p-pelaku .flow { animation: none; }
+}

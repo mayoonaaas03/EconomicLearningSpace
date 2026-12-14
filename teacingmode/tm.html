@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Teaching Mode - EconView</title>
+    <title>Teaching Mode - ELS</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="../navbar/navbar.css" />
     <link rel="stylesheet" href="../shared/learn.css" />
     <link rel="stylesheet" href="tm.css" />
+    <link rel="stylesheet" href="pe.css" />
   </head>
   <body>
     <div class="app">
@@ -27,7 +28,7 @@
           <section class="page active" id="p-teach">
             <span class="eyebrow">Ruang mengajar</span>
             <h2 class="sec-title">Teaching Mode</h2>
-            <div class="grid two">
+            <div class="grid three">
               <button class="card opt" data-go="ppt">
                 <h3>PPT Interaktif</h3>
                 <p class="muted">
@@ -42,7 +43,11 @@
                   tabel, memplot titik, lalu mencari keseimbangan.
                 </p>
               </button>
-            </div>
+              <button class="card opt" data-go="pelaku">
+                <h3>Simulasi Pelaku Ekonomi</h3>
+                <p class="muted">Circular Flow 3D dengan label kegiatan pada panah, penjelasan bertahap, dan contoh aktivitas ekonomi.</p>
+              </button>
+</div>
           </section>
 
           <!-- PPT INTERAKTIF -->
@@ -53,12 +58,20 @@
               <div class="ppt-main-text">
                 <h3>Langkah Membentuk Kurva Permintaan dan Penawaran</h3>
                 <p class="muted">
-                  Presentasi bawaan EconView dengan 13 slide: dari tabel harga
+                  Presentasi bawaan ELS dengan 13 slide: dari tabel harga
                   dan jumlah, plot titik, kurva permintaan dan penawaran,
                   sampai titik keseimbangan.
                 </p>
               </div>
               <button class="btn primary" data-act="start-ppt">Mulai presentasi</button>
+            </div>
+
+            <div class="card ppt-main">
+              <div class="ppt-main-text">
+                <h3>Pelaku Ekonomi dan Circular Flow</h3>
+                <p class="muted">Materi bawaan 14 slide: empat pelaku ekonomi, model 2, 3, dan 4 sektor, serta soal dengan pembahasan.</p>
+              </div>
+              <button class="btn primary" data-act="start-pelaku">Mulai presentasi</button>
             </div>
 
             <div class="ppt-section">
@@ -73,6 +86,93 @@
               </p>
               <div class="stack" id="pptList"></div>
             </div>
+          </section>
+
+          <!-- SIMULASI PELAKU EKONOMI -->
+          <section class="page" id="p-pelaku">
+            <div class="pelaku-intro">
+              <span class="eyebrow">Simulasi interaktif</span>
+              <h2 class="sec-title">Pelaku Ekonomi dan Circular Flow</h2>
+              <p class="lead">
+                Amati hubungan antarpelaku ekonomi melalui diagram. Pilih model perekonomian,
+                lalu ikuti aliran uang, barang, jasa, dan faktor produksi secara bertahap.
+              </p>
+            </div>
+
+            <section class="card pe-model-card" aria-label="Pilih model perekonomian">
+              <div class="pe-model-copy">
+                <span class="pe-overline">Model perekonomian</span>
+                <h3>Pilih jumlah sektor</h3>
+                <p>Model yang dipilih akan menentukan pelaku dan jumlah alur yang ditampilkan.</p>
+              </div>
+              <div class="pe-sector-tabs" id="sectors" role="group" aria-label="Jumlah sektor">
+                <button class="pe-sector" type="button" data-s="2">
+                  <span class="pe-sector-number">02</span>
+                  <span class="pe-sector-label"><b>2 Sektor</b><small>Sederhana</small></span>
+                </button>
+                <button class="pe-sector" type="button" data-s="3">
+                  <span class="pe-sector-number">03</span>
+                  <span class="pe-sector-label"><b>3 Sektor</b><small>Tertutup</small></span>
+                </button>
+                <button class="pe-sector active" type="button" data-s="4">
+                  <span class="pe-sector-number">04</span>
+                  <span class="pe-sector-label"><b>4 Sektor</b><small>Terbuka</small></span>
+                </button>
+              </div>
+            </section>
+
+            <div class="pe-legend" aria-label="Keterangan diagram">
+              <span class="pe-legend-item"><i class="pe-legend-line money"></i>Arus uang</span>
+              <span class="pe-legend-item"><i class="pe-legend-line real"></i>Arus barang, jasa, dan faktor produksi</span>
+              <span class="pe-legend-hint">Pilih panah atau tekan “Alur berikutnya”.</span>
+            </div>
+
+            <section class="card pe-diagram-card">
+              <div class="pe-diagram-head">
+                <div>
+                  <span class="pe-overline">Visualisasi interaktif</span>
+                  <h3>Circular Flow Diagram</h3>
+                  <p>Setiap panah menunjukkan hubungan kegiatan ekonomi antarpelaku.</p>
+                </div>
+                <div class="pe-flow-status">
+                  <span>Progres alur</span>
+                  <strong id="flowCount" aria-live="polite">0 / 22 alur</strong>
+                </div>
+              </div>
+
+              <div class="pe-progress" aria-hidden="true"><span id="flowProgress"></span></div>
+
+              <div class="stage" id="stage">
+                <div class="plane" id="plane"><svg viewBox="0 0 600 600" id="svg" role="group" aria-label="Diagram aliran kegiatan ekonomi"></svg></div>
+              </div>
+
+              <div class="pe-stage-hint">
+                <span class="pe-hint-mark"></span>
+                Seret area kosong untuk memutar diagram. Klik kotak pelaku untuk melihat perannya.
+              </div>
+
+              <div class="pe-controls">
+                <button class="btn pe-spin" type="button" id="spin">Putar otomatis</button>
+                <div class="pe-control-main">
+                  <button class="btn" type="button" id="prev" disabled>Alur sebelumnya</button>
+                  <button class="btn primary" type="button" id="step">Alur berikutnya</button>
+                  <button class="btn" type="button" id="reset">Posisi awal</button>
+                </div>
+              </div>
+            </section>
+
+            <div class="card flow-info" id="info" aria-live="polite" hidden></div>
+
+            <section class="card pe-list-card">
+              <div class="pe-list-head">
+                <div>
+                  <span class="pe-overline">Urutan pembelajaran</span>
+                  <h3>Daftar alur kegiatan</h3>
+                </div>
+                <p>Pilih salah satu kegiatan untuk langsung melihat panah dan penjelasannya.</p>
+              </div>
+              <ol id="list" class="pe-flow-list"></ol>
+            </section>
           </section>
 
           <!-- SIMULASI KURVA UNTUK SISWA -->
@@ -127,6 +227,8 @@
               </div>
             </div>
           </section>
+
+
         </main>
       </div>
     </div>
@@ -170,6 +272,7 @@
     <script src="../shared/core.js"></script>
     <script src="../navbar/navbar.js"></script>
     <script src="tm.js"></script>
+    <script src="pe.js"></script>
     <script src="../shared/motion.js"></script>
   </body>
 </html>
