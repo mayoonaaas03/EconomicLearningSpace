@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Materi Konsep Ekonomi - EconView</title>
+    <title>Materi Konsep Ekonomi - ELS</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="../navbar/navbar.css" />
     <link rel="stylesheet" href="../shared/learn.css" />
     <link rel="stylesheet" href="mke.css" />
+    <link rel="stylesheet" href="elastisitas.css" />
   </head>
   <body>
     <div class="app">
@@ -42,10 +43,17 @@
                 </p>
               </button>
               <button class="card opt" data-go="sim">
-                <h3>Simulasi Kurva &amp; Perhitungan</h3>
+                <h3>Simulasi Kurva Permintaan &amp; Penawaran</h3>
                 <p class="muted">
                   Kurva manual atau berbasis persamaan, lengkap dengan langkah
                   hitung.
+                </p>
+              </button>
+              <button class="card opt" data-go="elastisitas">
+                <h3>Simulasi Elastisitas</h3>
+                <p class="muted">
+                  Pelajari elastisitas harga dan silang melalui grafik interaktif,
+                  perhitungan otomatis, contoh skenario, dan galeri jenis kurva.
                 </p>
               </button>
             </div>
@@ -84,7 +92,7 @@
           <!-- SIMULASI KURVA & PERHITUNGAN -->
           <section class="page" id="p-sim">
             <div class="bar">
-              <h2 class="sec-title">Simulasi Kurva dan Perhitungan</h2>
+              <h2 class="sec-title">Simulasi Kurva Permintaan dan Penawaran</h2>
               <button class="btn" data-act="help">Panduan singkat</button>
             </div>
             <div class="tabs" role="tablist" aria-label="Mode simulasi">
@@ -155,6 +163,123 @@
               </div>
             </div>
           </section>
+          <!-- SIMULASI ELASTISITAS (FITUR TERINTEGRASI DARI PAKET SE) -->
+          <section class="page" id="p-elastisitas">
+            <div class="es-intro">
+              <h2 class="sec-title">Simulasi Elastisitas</h2>
+            </div>
+
+            <div class="es-hero">
+              <div class="es-hero-copy">
+                
+                <h3>Seberapa peka jumlah barang terhadap perubahan harga?</h3>
+                <p>Masukkan data, amati bentuk kurva, dan ikuti perhitungan tahap demi tahap. Semua hasil akan diperbarui secara otomatis saat data diubah.</p>
+              </div>
+              <div class="es-hero-metrics" aria-label="Isi simulasi">
+
+              </div>
+            </div>
+
+            <div class="es-tabs" role="tablist" aria-label="Pilih jenis simulasi elastisitas">
+              <button class="es-tab" type="button" role="tab" aria-selected="true" data-es-tab="harga">Elastisitas Harga</button>
+              <button class="es-tab" type="button" role="tab" aria-selected="false" data-es-tab="silang">Elastisitas Silang</button>
+              <button class="es-tab" type="button" role="tab" aria-selected="false" data-es-tab="jenis">Jenis Kurva</button>
+            </div>
+
+            <!-- 1. ELASTISITAS HARGA -->
+            <section class="es-panel active" id="es-t-harga" role="tabpanel">
+              <div class="es-layout">
+                <div class="es-side">
+                  <section class="es-card">
+                    <div class="es-card-head">
+                      <div><h3>Data perubahan</h3><p>Atur harga dan jumlah sebelum dan sesudah perubahan.</p></div>
+                      <span class="es-step-tag">01 · Data</span>
+                    </div>
+                    <div class="es-seg" role="radiogroup" aria-label="Jenis kurva">
+                      <label><input type="radio" name="esJenis" value="d" checked /><span>Permintaan</span></label>
+                      <label><input type="radio" name="esJenis" value="s" /><span>Penawaran</span></label>
+                    </div>
+                    <div class="es-grid2">
+                      <label class="es-field">Harga awal (P₀)<input type="number" id="esP0" value="20000" min="0" step="any" /></label>
+                      <label class="es-field">Harga baru (P₁)<input type="number" id="esP1" value="15000" min="0" step="any" /></label>
+                      <label class="es-field">Jumlah awal (Q₀)<input type="number" id="esQ0" value="1000" min="0" step="any" /></label>
+                      <label class="es-field">Jumlah baru (Q₁)<input type="number" id="esQ1" value="4000" min="0" step="any" /></label>
+                    </div>
+                    <p class="es-error" id="esErr" role="alert" hidden></p>
+                  </section>
+
+                  <section class="es-card">
+                    <div class="es-card-head"><div><h3>Contoh cepat</h3><p>Pilih skenario untuk mencoba hasil yang berbeda.</p></div><span class="es-step-tag">Preset</span></div>
+                    <div class="es-chip-group" id="esPresets">
+                      <button class="es-chip" type="button" data-p="sepatu">Soal sepatu</button>
+                      <button class="es-chip" type="button" data-p="elastis">Elastis</button>
+                      <button class="es-chip" type="button" data-p="inelastis">Inelastis</button>
+                      <button class="es-chip" type="button" data-p="uniter">Uniter</button>
+                      <button class="es-chip" type="button" data-p="in0">Inelastis sempurna</button>
+                      <button class="es-chip" type="button" data-p="elinf">Elastis sempurna</button>
+                    </div>
+                    <button class="btn es-reset" type="button" id="esReset">Kembalikan ke awal</button>
+                  </section>
+                </div>
+
+                <div class="es-main">
+                  <section class="es-card">
+                    <div class="es-card-head">
+                      <div><h3>Grafik elastisitas</h3><p>Titik A menunjukkan kondisi awal, titik B menunjukkan kondisi baru.</p></div>
+                      <span class="es-pill">Grafik interaktif</span>
+                    </div>
+                    <div class="es-chart-box"><canvas id="esCv" aria-label="Grafik harga dan jumlah. Titik A dan B dapat digeser." role="img"></canvas></div>
+                    <p class="es-hint">Tarik titik <b>A</b> (awal) atau <b>B</b> (baru) langsung pada grafik. Nilai pada kolom data akan ikut berubah.</p>
+                  </section>
+                  <div class="es-result" id="esResult" aria-live="polite"></div>
+                  <section class="es-card">
+                    <div class="es-card-head"><div><h3>Perhitungan bertahap</h3><p>Ikuti proses mendapatkan koefisien dan menentukan jenis elastisitas.</p></div><span class="es-step-tag">02 · Analisis</span></div>
+                    <ol class="es-steps" id="esSteps"></ol>
+                  </section>
+                </div>
+              </div>
+            </section>
+
+            <!-- 2. ELASTISITAS SILANG -->
+            <section class="es-panel" id="es-t-silang" role="tabpanel">
+              <div class="es-layout">
+                <div class="es-side">
+                  <section class="es-card">
+                    <div class="es-card-head"><div><h3>Data barang X dan Y</h3><p>Masukkan perubahan jumlah barang X dan harga barang Y.</p></div><span class="es-step-tag">01 · Data</span></div>
+                    <div class="es-grid2">
+                      <label class="es-field">Jumlah X awal (Qx₀)<input type="number" id="esX0" value="100" min="0" step="any" /></label>
+                      <label class="es-field">Jumlah X baru (Qx₁)<input type="number" id="esX1" value="120" min="0" step="any" /></label>
+                      <label class="es-field">Harga Y awal (Py₀)<input type="number" id="esY0" value="5000" min="0" step="any" /></label>
+                      <label class="es-field">Harga Y baru (Py₁)<input type="number" id="esY1" value="6000" min="0" step="any" /></label>
+                    </div>
+                    <p class="es-error" id="esErrX" role="alert" hidden></p>
+                  </section>
+                  <section class="es-card">
+                    <div class="es-card-head"><div><h3>Contoh cepat</h3><p>Gunakan contoh hubungan antarbarang.</p></div><span class="es-step-tag">Preset</span></div>
+                    <div class="es-chip-group" id="esPresetsX">
+                      <button class="es-chip" type="button" data-p="sub">Teh dan kopi</button>
+                      <button class="es-chip" type="button" data-p="kom">Kopi dan gula</button>
+                      <button class="es-chip" type="button" data-p="net">Air dan komputer</button>
+                    </div>
+                  </section>
+                </div>
+                <div class="es-main">
+                  <div class="es-result" id="esResultX" aria-live="polite"></div>
+                  <section class="es-card">
+                    <div class="es-card-head"><div><h3>Perhitungan bertahap</h3><p>Nilai positif, negatif, atau nol menunjukkan hubungan barang X dan Y.</p></div><span class="es-step-tag">02 · Analisis</span></div>
+                    <ol class="es-steps" id="esStepsX"></ol>
+                  </section>
+                </div>
+              </div>
+            </section>
+
+            <!-- 3. GALERI JENIS KURVA -->
+            <section class="es-panel" id="es-t-jenis" role="tabpanel">
+              <p class="es-lead">Bandingkan bentuk kurva permintaan dan penawaran untuk setiap jenis elastisitas. Garis datar dan tegak menunjukkan kondisi sempurna.</p>
+              <div class="es-gallery" id="esGallery"></div>
+            </section>
+          </section>
+
         </main>
       </div>
     </div>
@@ -197,6 +322,7 @@
     <script src="../shared/core.js"></script>
     <script src="../navbar/navbar.js"></script>
     <script src="mke.js"></script>
+    <script src="elastisitas.js"></script>
     <script src="../shared/motion.js"></script>
   </body>
 </html>
