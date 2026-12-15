@@ -132,11 +132,11 @@ function openUploadForm() {
       progressWrap.hidden = false;
       status.textContent = 'Mengunggah video...';
       try {
-        const path = await DBX.uploadVideo(file, (uploaded, total) => {
-          const pct = total ? Math.min(100, Math.round(uploaded / total * 100)) : 0;
-          progress.value = pct; percent.textContent = `${pct}%`;
-          status.textContent = `Mengunggah ${videoBytes(uploaded)} dari ${videoBytes(total)}`;
-        });
+            const path = await DBX.uploadFile('ev_video', file);
+
+            progress.value = 100;
+            percent.textContent = '100%';
+            status.textContent = 'Upload selesai, menyimpan informasi video...';
         status.textContent = 'Menyimpan informasi video...';
         const row = {
           id: uid(), title: String(data.title || '').trim(),
@@ -199,7 +199,7 @@ async function renderVideoLibrary() {
       player = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(item.youtube_id)}?rel=0" title="${esc(item.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
     } else if (item.source === 'upload' && item.file_path) {
       try {
-        const url = await DBX.signedVideoUrl(item.file_path);
+        const url = await DBX.signedUrl(item.file_path);
         player = `<video controls preload="metadata" playsinline src="${esc(url)}"><p>Browser tidak mendukung pemutar video ini.</p></video>`;
       } catch (error) {
         player = `<div class="video-player-error">Video tidak dapat dimuat. Periksa akses penyimpanan atau unggah ulang file ini.</div>`;

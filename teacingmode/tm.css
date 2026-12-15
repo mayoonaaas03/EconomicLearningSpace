@@ -59,32 +59,20 @@ table.sched tr.hi td { background: #fbf1d9; color: var(--navy); font-weight: 800
 .teach-stage > .chart-box.big canvas { position: absolute; left: 0; top: 0; max-width: 100%; max-height: 100%; }
 .teach-stage { overflow: hidden; }
 
-/* ===== WATERMARK (bawah, tengah area konten) ===== */
+/* ===== WATERMARK (statis di bawah halaman) ===== */
 .watermark {
-  position: fixed;
-  left: var(--sidebar-w, 248px);  /* geser supaya pas di tengah area konten, bukan sidebar */
-  right: 0;
-  bottom: 8px;
-  z-index: 9999;
+  padding: 20px 16px 24px;
   text-align: center;
   font-family: var(--font-display, 'Bricolage Grotesque', sans-serif);
   font-size: .8rem;
   font-weight: 700;
   letter-spacing: .08em;
   color: var(--blue, #7b1e2b);
-  opacity: .4;
-  pointer-events: none;  /* tidak menghalangi klik */
+  opacity: .45;
   user-select: none;
 }
 
-/* HP: sidebar jadi navbar bawah, jadi watermark naik di atasnya */
+/* HP: beri ruang supaya tidak tertutup navbar bawah */
 @media (max-width: 768px) {
-  .watermark {
-    left: 0;
-    bottom: 72px;
-    font-size: .72rem;
-  }
+  .watermark { padding-bottom: 80px; }
 }
-
-/* Saat layar penuh (latar gelap) */
-.viewer ~ .watermark { color: #fff; }
