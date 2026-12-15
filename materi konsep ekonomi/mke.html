@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Materi Konsep Ekonomi - ELS</title>
+    <title>Materi Konsep Ekonomi - EconView</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -15,8 +15,10 @@
     <link rel="stylesheet" href="../shared/learn.css" />
     <link rel="stylesheet" href="mke.css" />
     <link rel="stylesheet" href="elastisitas.css" />
+    <link rel="stylesheet" href="video.css" />
   </head>
   <body>
+    <div class="watermark" aria-hidden="true">Naswa alia &amp; Vina alfitriani</div>
     <div class="app">
       <div id="sidebar-container"></div>
 
@@ -43,7 +45,7 @@
                 </p>
               </button>
               <button class="card opt" data-go="sim">
-                <h3>Simulasi Kurva Permintaan &amp; Penawaran</h3>
+                <h3>Simulasi Kurva &amp; Perhitungan</h3>
                 <p class="muted">
                   Kurva manual atau berbasis persamaan, lengkap dengan langkah
                   hitung.
@@ -54,6 +56,13 @@
                 <p class="muted">
                   Pelajari elastisitas harga dan silang melalui grafik interaktif,
                   perhitungan otomatis, contoh skenario, dan galeri jenis kurva.
+                </p>
+              </button>
+              <button class="card opt" data-go="video">
+                <h3>Video Pembelajaran</h3>
+                <p class="muted">
+                  Kumpulan video ekonomi dari YouTube dan video buatan sendiri
+                  yang dapat diunggah ke perpustakaan pembelajaran ELS.
                 </p>
               </button>
             </div>
@@ -92,7 +101,7 @@
           <!-- SIMULASI KURVA & PERHITUNGAN -->
           <section class="page" id="p-sim">
             <div class="bar">
-              <h2 class="sec-title">Simulasi Kurva Permintaan dan Penawaran</h2>
+              <h2 class="sec-title">Simulasi Kurva dan Perhitungan</h2>
               <button class="btn" data-act="help">Panduan singkat</button>
             </div>
             <div class="tabs" role="tablist" aria-label="Mode simulasi">
@@ -166,17 +175,21 @@
           <!-- SIMULASI ELASTISITAS (FITUR TERINTEGRASI DARI PAKET SE) -->
           <section class="page" id="p-elastisitas">
             <div class="es-intro">
+              <span class="eyebrow">Laboratorium interaktif</span>
               <h2 class="sec-title">Simulasi Elastisitas</h2>
+              <p class="lead">Ubah angka atau geser titik pada grafik untuk melihat bagaimana perubahan harga memengaruhi jumlah barang, lalu pelajari hubungan antarbarang melalui elastisitas silang.</p>
             </div>
 
             <div class="es-hero">
               <div class="es-hero-copy">
-                
+                <span class="es-kicker">Eksperimen ekonomi</span>
                 <h3>Seberapa peka jumlah barang terhadap perubahan harga?</h3>
                 <p>Masukkan data, amati bentuk kurva, dan ikuti perhitungan tahap demi tahap. Semua hasil akan diperbarui secara otomatis saat data diubah.</p>
               </div>
               <div class="es-hero-metrics" aria-label="Isi simulasi">
-
+                <div class="es-metric"><b>01</b><small>Harga</small></div>
+                <div class="es-metric"><b>02</b><small>Silang</small></div>
+                <div class="es-metric"><b>05</b><small>Jenis kurva</small></div>
               </div>
             </div>
 
@@ -280,6 +293,50 @@
             </section>
           </section>
 
+          <!-- VIDEO PEMBELAJARAN: YOUTUBE + VIDEO UNGGAHAN SENDIRI -->
+          <section class="page" id="p-video">
+            <div class="video-intro">
+              <span class="eyebrow">Perpustakaan multimedia</span>
+              <h2 class="sec-title">Video Pembelajaran</h2>
+            </div>
+
+            <div class="video-hero">
+              <div class="video-hero-copy">
+                <h3>Satu ruang untuk semua video ekonomi.</h3>
+                <p>Tambahkan video YouTube menggunakan tautannya, atau unggah video milik sendiri dengan ukuran maksimal 100 MB per file.</p>
+                <div class="video-hero-actions">
+                  <button class="btn light" type="button" data-vact="add-youtube">Tambah dari YouTube</button>
+                  <button class="btn primary" type="button" data-vact="upload">Upload video sendiri</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="video-tools">
+              <label class="video-search" for="videoSearch">
+                <span aria-hidden="true">⌕</span>
+                <input id="videoSearch" type="search" placeholder="Cari judul, topik, atau deskripsi video..." />
+              </label>
+              <select id="videoSourceFilter" aria-label="Filter sumber video">
+                <option value="all">Semua sumber</option>
+                <option value="youtube">YouTube</option>
+                <option value="upload">Video saya</option>
+              </select>
+              <label class="video-yt-search" for="ytSearchQuery">
+                <input id="ytSearchQuery" type="search" placeholder="Cari topik di YouTube..." />
+                <button class="btn" type="button" data-vact="search-youtube">Cari di YouTube</button>
+              </label>
+            </div>
+
+            <div class="video-library-head">
+              <div><h3>Perpustakaan video</h3><p class="muted" id="videoCount">Memuat daftar video...</p></div>
+              <button class="btn" type="button" data-vact="refresh">Muat ulang</button>
+            </div>
+            <div class="video-grid" id="videoList" aria-live="polite">
+              <div class="empty">Memuat perpustakaan video...</div>
+            </div>
+            <p class="video-footnote">Catatan: video YouTube diputar melalui pemutar resmi YouTube. Pencarian membuka hasil pencarian YouTube di tab baru; salin tautan video yang dipilih untuk menambahkannya ke perpustakaan ELS.</p>
+          </section>
+
         </main>
       </div>
     </div>
@@ -317,12 +374,14 @@
     <dialog id="dlg"><div id="dlgBody"></div></dialog>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
     <script src="../shared/supabase.js"></script>
     <script src="../shared/core.js"></script>
     <script src="../navbar/navbar.js"></script>
     <script src="mke.js"></script>
     <script src="elastisitas.js"></script>
+    <script src="video.js"></script>
     <script src="../shared/motion.js"></script>
   </body>
 </html>
